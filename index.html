@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, mi amor 🎄</title>
+<meta name="claude:search" content="Página navideña romántica en español con una intro animada de árbol de Navidad y fuegos artificiales, frases de amor, una cuenta atrás al 25 de diciembre y una sorpresa con carta y fotos que se desbloquea ese día.">
+<style>
+  :root{
+    --gold:#f7d58b;
+    --cream:#fff6ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--cream);
+    min-height:100vh;
+    background:radial-gradient(ellipse at top,#1d3157 0%,#0b1a2e 45%,#2a0f1f 100%) fixed;
+    overflow-x:hidden;
+  }
+  #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+
+  /* ---------- INTRO ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:3;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:opacity 1.5s ease, visibility 1.5s;
+  }
+  #intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .tap{
+    font-size:clamp(1rem,2.5vw,1.3rem);letter-spacing:.25em;text-transform:uppercase;
+    color:var(--gold);text-align:center;
+    animation:pulse 2.2s ease-in-out infinite;
+    transition:opacity .8s;
+  }
+  .tap.gone{opacity:0;animation:none}
+  .line{
+    position:absolute;top:16%;left:50%;
+    width:min(90vw,760px);text-align:center;
+    font-family:Georgia,"Times New Roman",serif;font-style:italic;
+    font-size:clamp(1.4rem,4.2vw,2.5rem);line-height:1.45;
+    text-shadow:0 0 18px rgba(255,107,139,.7);
+    opacity:0;transform:translate(-50%,-30%);
+    transition:opacity 1s ease, transform 1s ease;
+    pointer-events:none;
+  }
+  .line.show{opacity:1;transform:translate(-50%,-50%)}
+  #skip{
+    position:fixed;right:18px;bottom:18px;z-index:4;
+    background:none;border:1px solid rgba(255,214,140,.5);color:var(--gold);
+    padding:.45rem .9rem;border-radius:999px;cursor:pointer;font-size:.85rem;
+    opacity:0;transition:opacity .6s;
+  }
+  #skip.show{opacity:1}
+
+  /* ---------- HOME ---------- */
+  #home{position:relative;z-index:2;opacity:0;transition:opacity 2s ease;padding-bottom:4rem}
+  #home.show{opacity:1}
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;
+  }
+  .heart{
+    font-size:clamp(4rem,12vw,6rem);
+    animation:beat 1.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 18px rgba(255,80,120,.8));
+  }
+  h1{
+    font-family:Georgia,serif;font-weight:normal;
+    font-size:clamp(2.2rem,7vw,4.2rem);
+    margin:.4rem 0 1rem;color:var(--gold);
+    text-shadow:0 0 22px rgba(247,213,139,.35);
+  }
+  .sub{font-size:clamp(1rem,2.4vw,1.25rem);max-width:560px;line-height:1.6;opacity:.9}
+  .countdown{margin-top:2rem}
+  .cd{
+    display:inline-block;min-width:78px;margin:.3rem;padding:.7rem .6rem;border-radius:16px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,214,140,.2);
+  }
+  .cd b{display:block;font-size:1.9rem;color:var(--gold);font-family:Georgia,serif;font-weight:normal}
+  .cd span{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;opacity:.75}
+  .cd-msg{font-size:1.3rem;color:var(--gold);font-family:Georgia,serif;font-style:italic}
+  .scroll-hint{margin-top:2.5rem;opacity:.6;animation:float 2.4s ease-in-out infinite;letter-spacing:.1em}
+
+  .phrases{padding:2rem 1.2rem;max-width:1000px;margin:0 auto}
+  .phrases h2{
+    font-family:Georgia,serif;font-weight:normal;text-align:center;
+    font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);margin-bottom:2rem;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+  .card{
+    padding:1.6rem 1.5rem;border-radius:20px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,214,140,.22);
+    backdrop-filter:blur(4px);
+    font-family:Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.6;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .card::before{content:"✦";display:block;color:var(--gold);font-style:normal;margin-bottom:.5rem;opacity:.8}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .finale{text-align:center;padding:3rem 1.5rem 1rem}
+  .btn{
+    font-size:1.05rem;padding:.9rem 1.8rem;border-radius:999px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,#ff4d6d,#e63957);color:#fff;
+    box-shadow:0 8px 24px rgba(230,57,87,.45);transition:transform .2s;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.03)}
+  .btn.ghost{
+    background:none;border:1px solid rgba(255,214,140,.5);color:var(--gold);
+    box-shadow:none;margin-top:1rem;font-size:.9rem;padding:.6rem 1.2rem;
+  }
+  .sign{margin-top:2.5rem;font-family:Georgia,serif;font-style:italic;font-size:1.3rem;line-height:1.6}
+  .sign span{color:var(--gold)}
+
+  /* ---------- SORPRESA (25 de diciembre) ---------- */
+  .lock-note{margin-top:1.2rem;color:var(--gold);opacity:.85;font-family:Georgia,serif;font-style:italic}
+  .surprise{max-width:1000px;margin:0 auto;padding:1rem 1.2rem 2rem;opacity:0;transition:opacity 1.5s ease}
+  .surprise.show{opacity:1}
+  .stitle{
+    font-family:Georgia,serif;font-weight:normal;text-align:center;
+    font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);margin:2.5rem 0 1.6rem;
+  }
+  .letter{
+    max-width:680px;margin:0 auto;padding:2rem;border-radius:20px;
+    background:rgba(255,246,236,.06);border:1px solid rgba(255,214,140,.25);
+    font-family:Georgia,serif;font-size:1.1rem;line-height:1.8;
+  }
+  .letter p+p{margin-top:1rem}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+  .photo{
+    position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;
+    border:1px solid rgba(255,214,140,.3);box-shadow:0 10px 30px rgba(0,0,0,.3);
+    background:rgba(255,255,255,.05);
+  }
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo .ph{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-size:.9rem;opacity:.6;padding:1rem;
+  }
+  .photo figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:.8rem;text-align:center;
+    font-family:Georgia,serif;font-style:italic;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+  }
+
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}60%{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="tap" id="tap">✨ Toca la pantalla ✨</div>
+  <div class="line" id="line"></div>
+</div>
+<button id="skip" hidden>Saltar ›</button>
+
+<!-- ===== WEB PRINCIPAL ===== -->
+<main id="home" hidden>
+  <section class="hero">
+    <div class="heart">❤️</div>
+    <h1>Para ti, mi amor</h1>
+    <p class="sub">Esta Navidad quiero recordarte lo mucho que significas para mí, y lo afortunado que me siento de tenerte.</p>
+    <div class="countdown" id="countdown"></div>
+    <p class="lock-note" id="lockNote">🎁 Al llegar a cero, te espera una sorpresa</p>
+    <p class="scroll-hint">↓ Sigue bajando, hay más ↓</p>
+  </section>
+
+  <section class="phrases">
+    <h2>Cosas que quiero que sepas</h2>
+    <div class="grid">
+      <article class="card reveal">Contigo, hasta el invierno más frío se siente como un hogar.</article>
+      <article class="card reveal">Eres la luz que hace que la Navidad tenga sentido.</article>
+      <article class="card reveal">No hace falta muérdago para tener ganas de besarte cada día.</article>
+      <article class="card reveal">Si pudiera pedirle un deseo a la estrella de Navidad, sería tener mil Navidades más contigo.</article>
+      <article class="card reveal">Gracias por cada risa, cada abrazo y cada “te quiero” dicho bajito.</article>
+      <article class="card reveal">Te quiero más de lo que cabe en una carta, así que te escribí unas cuantas.</article>
+    </div>
+  </section>
+
+  <!-- ===== SORPRESA: se abre el 25 de diciembre ===== -->
+  <!-- Pon tus fotos en una carpeta "fotos" al lado de index.html: foto1.jpg ... foto6.jpg -->
+  <section class="surprise" id="surprise" hidden>
+    <h2 class="stitle">Tu regalo de Navidad</h2>
+    <div class="letter">
+      <p>Mi amor, hay cosas que no siempre sé decirte en voz alta, así que hoy las escribo para ti.</p>
+      <p>Gracias por cada día que compartimos, por tu paciencia, por tu sonrisa y por la forma en que haces que todo parezca más fácil y más bonito.</p>
+      <p>Este año quiero darte todo lo que tengo: mi tiempo, mis ganas de reír contigo y un montón de abrazos. Te quiero, hoy y siempre.</p>
+    </div>
+
+    <h2 class="stitle">Nuestros recuerdos</h2>
+    <div class="gallery">
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto1.jpg</small></div><img src="fotos/foto1.jpg" alt="Recuerdo 1" onerror="this.remove()"><figcaption>Nuestro primer recuerdo</figcaption></figure>
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto2.jpg</small></div><img src="fotos/foto2.jpg" alt="Recuerdo 2" onerror="this.remove()"><figcaption>Esa risa que me enamora</figcaption></figure>
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto3.jpg</small></div><img src="fotos/foto3.jpg" alt="Recuerdo 3" onerror="this.remove()"><figcaption>Un día perfecto</figcaption></figure>
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto4.jpg</small></div><img src="fotos/foto4.jpg" alt="Recuerdo 4" onerror="this.remove()"><figcaption>Tú y yo</figcaption></figure>
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto5.jpg</small></div><img src="fotos/foto5.jpg" alt="Recuerdo 5" onerror="this.remove()"><figcaption>Lo que más quiero</figcaption></figure>
+      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto6.jpg</small></div><img src="fotos/foto6.jpg" alt="Recuerdo 6" onerror="this.remove()"><figcaption>Mi lugar favorito</figcaption></figure>
+    </div>
+
+    <h2 class="stitle">Y todavía más…</h2>
+    <div class="grid">
+      <article class="card reveal">Cada Navidad contigo es mi favorita, incluso las que aún no han llegado.</article>
+      <article class="card reveal">Si el mundo se apagara, tu sonrisa sería suficiente para volver a iluminarlo.</article>
+      <article class="card reveal">Te elegiría en cada vida, en cada invierno y en cada Navidad.</article>
+      <article class="card reveal">Eres mi hogar, mi calma y mi lugar favorito para estar.</article>
+    </div>
+  </section>
+
+  <section class="finale">
+    <button class="btn" id="love">Pulsa aquí 💌</button>
+    <p class="sign">Con todo mi amor,<br><span>Alex 💕</span></p>
+    <button class="btn ghost" id="replay">Ver la intro otra vez</button>
+  </section>
+</main>
+
+<script>
+  /* ============ TEXTOS DE LA INTRO (cámbialos a tu gusto) ============ */
+  const LINES = [
+    "Feliz Navidad, mi amor 🎄",
+    "Hay días que brillan más… y tú haces que brillen todos.",
+    "Gracias por ser mi lugar favorito en el mundo.",
+    "Te quiero, hoy, mañana y en cada Navidad ❤️"
+  ];
+  const SHOW_MS = 3800;   // cuánto tiempo se ve cada frase
+  const FADE_MS = 1000;   // pausa entre frases
+
+  /* ============ TIEMPOS DE LA ESCENA (segundos desde el clic) ============ */
+  const DARK_IN        = 1.2;   // todo se apaga a negro
+  const TREE_T0        = 1.2;   // empieza a crecer el árbol
+  const TREE_DUR       = 3.2;
+  const LIGHT_T0       = 4.6;   // las luces se encienden de abajo arriba
+  const LIGHT_DUR      = 5.2;
+  const STAR_T         = 10.0;  // se enciende la estrella y gran final de fuegos
+  const STORY_DELAY_MS = 11000; // las frases aparecen cuando el árbol ya brilla
+
+  /* ============ UTILIDADES ============ */
+  const $ = id => document.getElementById(id);
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const TAU = Math.PI * 2;
+
+  const intro = $('intro'), tap = $('tap'), line = $('line'), skip = $('skip'), home = $('home');
+  const fx = $('fx'), ctx = fx.getContext('2d');
+  let W, H, DPR;
+
+  /* ============ ESTADO ============ */
+  let started = false, finished = false, startTime = 0, runId = 0;
+  let dark = 0, treeAlpha = 0, nextLaunch = 0, finaleDone = false;
+
+  /* ============ ÁRBOL: geometría ============ */
+  // Capas de la copa (r = altura relativa: 0 = punta, 1 = base del tronco)
+  const TIERS = [
+    { a: 0.00, b: 0.40, w: 0.20 },
+    { a: 0.16, b: 0.58, w: 0.30 },
+    { a: 0.34, b: 0.76, w: 0.40 },
+    { a: 0.52, b: 0.90, w: 0.47 }
+  ];
+  // Semiancho del árbol a una altura r (para colocar luces y adornos dentro de la copa)
+  function hwAt(r) {
+    let m = 0;
+    for (const T of TIERS) {
+      if (r >= T.a && r <= T.b) m = Math.max(m, T.w * (r - T.a) / (T.b - T.a));
+    }
+    return m;
+  }
+
+  // Luces: se encienden de abajo arriba (L.t = segundo de encendido dentro de LIGHT_DUR)
+  const lights = [];
+  for (let i = 0; i < 80; i++) {
+    const r = 0.06 + Math.random() * 0.8;
+    lights.push({
+      r,
+      u: Math.random() * 1.8 - 0.9,
+      c: pick(['#ffd166', '#ff6b6b', '#8ef0ff', '#ffffff', '#c8ffb0', '#ff9ecf', '#ffb347']),
+      t: clamp((0.86 - r) / 0.8) * LIGHT_DUR + Math.random() * 0.3,
+      ph: Math.random() * TAU
+    });
+  }
+
+  // Adornos (bolas de colores)
+  const ornaments = [];
+  for (let i = 0; i < 34; i++) {
+    ornaments.push({
+      r: 0.1 + Math.random() * 0.72,
+      u: Math.random() * 1.9 - 0.95,
+      c: pick(['#e63946', '#ffd166', '#4cc9f0', '#f72585', '#e5e5e5']),
+      t: LIGHT_T0 + Math.random() * LIGHT_DUR   // momento en que aparece la bola
+    });
+  }
+
+  /* ============ NIEVE, CORAZONES Y FUEGOS ============ */
+  const snow = [];
+  const particles = [];
+  const rockets = [];
+  const HEART_COLORS = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#ffd166', '#ff758f'];
+  const FW_COLORS = ['#ff4d6d', '#ffd166', '#8ef0ff', '#ffffff', '#c8ffb0', '#ff9ecf', '#ffb347'];
+
+  function makeFlake(anywhere) {
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -10,
+      r: 1 + Math.random() * 2.8,
+      vy: 0.4 + Math.random() * 1.1,
+      ph: Math.random() * TAU,
+      a: 0.4 + Math.random() * 0.6
+    };
+  }
+
+  function initSnow() {
+    snow.length = 0;
+    const n = Math.min(150, Math.floor(W * H / 9000));
+    for (let i = 0; i < n; i++) snow.push(makeFlake(true));
+  }
+
+  function spawnRisingHeart() {
+    particles.push({
+      x: Math.random() * W, y: H + 20,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(1 + Math.random() * 1.6),
+      s: 5 + Math.random() * 9,
+      c: pick(HEART_COLORS),
+      life: 1, decay: 0.0025 + Math.random() * 0.002,
+      g: 0, ph: Math.random() * 6.28
+    });
+  }
+
+  function burst(x, y, n = 36) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * TAU;
+      const sp = 1.5 + Math.random() * 4.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 2,
+        s: 4 + Math.random() * 8,
+        c: pick(HEART_COLORS),
+        life: 1, decay: 0.012 + Math.random() * 0.01,
+        g: 0.08, ph: 0
+      });
+    }
+  }
+
+  // Cohete que sube desde abajo y explota a una altura aleatoria
+  function launchRocket() {
+    const x = W * (0.12 + Math.random() * 0.76);
+    const ty = H * (0.08 + Math.random() * 0.4);
+    const frames = 50 + Math.random() * 20;
+    rockets.push({ x, y: H, ty, vy: -(H - ty) / frames, c: pick(FW_COLORS) });
+  }
+
+  function explode(x, y, c) {
+    const n = 60 + Math.floor(Math.random() * 35);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * TAU;
+      const sp = 1.2 + Math.random() * 4.2;
+      particles.push({
+        kind: 's',
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        c: Math.random() < 0.75 ? c : pick(FW_COLORS),
+        r: 1.4 + Math.random() * 1.6,
+        life: 1, decay: 0.009 + Math.random() * 0.008,
+        g: 0.045
+      });
+    }
+  }
+
+  function heartPath(x, y, s) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x, y - s * 0.3, x - s, y - s * 0.3, x - s, y + s * 0.2);
+    ctx.bezierCurveTo(x - s, y + s * 0.7, x, y + s * 0.9, x, y + s * 1.4);
+    ctx.bezierCurveTo(x, y + s * 0.9, x + s, y + s * 0.7, x + s, y + s * 0.2);
+    ctx.bezierCurveTo(x + s, y - s * 0.3, x, y - s * 0.3, x, y);
+    ctx.closePath();
+  }
+
+  /* ============ ÁRBOL: dibujo ============ */
+  // Una capa de copa con borde ondulado y sombra en el lado izquierdo
+  function drawTier(cx, top, h, T) {
+    const yA = top + T.a * h, yB = top + T.b * h, hw = T.w * h;
+    const g = ctx.createLinearGradient(0, yA, 0, yB);
+    g.addColorStop(0, '#2f9e5f');
+    g.addColorStop(1, '#15532f');
+
+    ctx.beginPath();
+    ctx.moveTo(cx, yA);
+    ctx.lineTo(cx + hw, yB);
+    const n = 6, dip = h * 0.035;
+    for (let i = 0; i < n; i++) {
+      const x1 = cx + hw - 2 * hw * i / n;
+      const x2 = cx + hw - 2 * hw * (i + 1) / n;
+      ctx.quadraticCurveTo((x1 + x2) / 2, yB + dip, x2, yB);
+    }
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = 'rgba(0,30,15,0.28)';
+    ctx.fillRect(cx - hw - 5, yA - 5, hw + 5, yB - yA + 20);
+    ctx.restore();
+  }
+
+  function drawTree(p, alpha, t, s) {
+    const h = Math.min(H * 0.56, 480) * p;
+    if (h < 2) return;
+    const cx = W / 2, base = H * 0.92, top = base - h;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // tronco
+    const tg = ctx.createLinearGradient(cx - h * 0.05, 0, cx + h * 0.05, 0);
+    tg.addColorStop(0, '#4a2a14');
+    tg.addColorStop(0.5, '#8a5530');
+    tg.addColorStop(1, '#4a2a14');
+    ctx.fillStyle = tg;
+    ctx.fillRect(cx - h * 0.05, top + h * 0.88, h * 0.1, h * 0.12);
+
+    // copas (de abajo arriba)
+    for (let i = TIERS.length - 1; i >= 0; i--) drawTier(cx, top, h, TIERS[i]);
+
+    // guirnalda dorada en zigzag que se va dibujando
+    const gp = clamp((s - LIGHT_T0) / LIGHT_DUR);
+    if (gp > 0) {
+      const N = 120, rMin = 0.05, rMax = 0.86;
+      ctx.strokeStyle = 'rgba(247,213,139,.85)';
+      ctx.lineWidth = Math.max(1.2, h * 0.006);
+      ctx.beginPath();
+      const kMax = Math.floor(N * gp);
+      for (let k = 0; k <= kMax; k++) {
+        const r = rMin + (rMax - rMin) * k / N;
+        const x = cx + hwAt(r) * h * 0.92 * Math.sin(r * Math.PI * 6);
+        const y = top + r * h;
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // adornos
+    const bs = Math.max(3, h * 0.02);
+    for (const O of ornaments) {
+      const pop = easeOutCubic(clamp((s - O.t) / 0.5));
+      if (pop <= 0) continue;
+      const x = cx + O.u * hwAt(O.r) * h * 0.85, y = top + O.r * h;
+      ctx.globalAlpha = alpha * pop;
+      ctx.fillStyle = O.c;
+      ctx.beginPath();
+      ctx.arc(x, y, bs * pop, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      ctx.beginPath();
+      ctx.arc(x - bs * 0.35 * pop, y - bs * 0.35 * pop, bs * 0.28 * pop, 0, TAU);
+      ctx.fill();
+    }
+
+    // luces: apagadas (gris) o encendidas (brillo + parpadeo suave)
+    const rad = Math.max(1.8, h * 0.014);
+    for (const L of lights) {
+      const x = cx + L.u * hwAt(L.r) * h * 0.9, y = top + L.r * h;
+      const on = clamp((s - LIGHT_T0 - L.t) / 0.35);
+      if (on <= 0) {
+        ctx.globalAlpha = alpha * 0.55;
+        ctx.fillStyle = '#2b4a38';
+        ctx.beginPath();
+        ctx.arc(x, y, rad * 0.7, 0, TAU);
+        ctx.fill();
+        continue;
+      }
+      const flick = 0.85 + 0.15 * Math.sin(t * 5 + L.ph);
+      ctx.globalAlpha = alpha * on * flick;
+      ctx.fillStyle = L.c;
+      ctx.shadowColor = L.c;
+      ctx.shadowBlur = 14 * on;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, TAU);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = alpha;
+
+    // estrella
+    const starP = clamp((s - STAR_T) / 0.8);
+    if (starP > 0) {
+      const sr = h * 0.09 * easeOutCubic(starP);
+      ctx.save();
+      ctx.translate(cx, top - h * 0.02);
+      ctx.rotate(Math.sin(t) * 0.08);
+      ctx.shadowColor = '#ffe27a';
+      ctx.shadowBlur = 36;
+      ctx.fillStyle = '#ffe27a';
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? sr : sr * 0.45;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  /* ============ BUCLE DE ANIMACIÓN ============ */
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(50, now - last) / 16.67;
+    last = now;
+    const t = now / 1000;
+    const s = started ? (now - startTime) / 1000 : 0;
+
+    // fundido a negro y su salida al terminar
+    if (started && !finished) {
+      dark = clamp(s / DARK_IN);
+      treeAlpha = 1;
+    } else if (finished) {
+      dark = Math.max(0, dark - 0.01 * dt);
+      treeAlpha = Math.max(0, treeAlpha - 0.01 * dt);
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    if (dark > 0) {
+      ctx.fillStyle = `rgba(3,6,14,${dark})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // nieve (se atenúa al quedar a oscuras)
+    for (const f of snow) {
+      f.y += f.vy * dt;
+      f.x += Math.sin(f.ph + t) * 0.4 * dt;
+      if (f.y > H + 5) Object.assign(f, makeFlake(false));
+      ctx.globalAlpha = f.a * (1 - dark * 0.7);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, TAU);
+      ctx.fill();
+    }
+
+    // árbol
+    if (started && s > TREE_T0 && treeAlpha > 0) {
+      const p = easeOutCubic(clamp((s - TREE_T0) / TREE_DUR));
+      drawTree(p, treeAlpha, t, s);
+    }
+
+    // programación de fuegos artificiales
+    if (started && !finished) {
+      if (s > 1.8 && s >= nextLaunch) {
+        launchRocket();
+        nextLaunch = s + (s < STAR_T ? 0.3 + Math.random() * 0.3 : 1.2 + Math.random() * 0.6);
+      }
+      if (s >= STAR_T && !finaleDone) {
+        finaleDone = true;
+        for (let i = 0; i < 5; i++) setTimeout(launchRocket, i * 250);
+      }
+    }
+
+    // cohetes subiendo
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const R = rockets[i];
+      R.y += R.vy * dt;
+      particles.push({
+        kind: 's', x: R.x + (Math.random() - 0.5) * 1.5, y: R.y,
+        vx: (Math.random() - 0.5) * 0.3, vy: 0.4,
+        c: '#ffe9a8', r: 1.3, life: 0.7, decay: 0.05, g: 0.02
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#fff6d5';
+      ctx.shadowColor = '#ffe9a8';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(R.x, R.y, 2.2, 0, TAU);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      if (R.y <= R.ty) {
+        explode(R.x, R.y, R.c);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // corazones y chispas
+    if (started && !finished && Math.random() < 0.05 * dt) spawnRisingHeart();
+    else if (finished && Math.random() < 0.01 * dt) spawnRisingHeart();
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const q = particles[i];
+      if (q.kind === 's') {
+        q.vx *= 0.98;
+        q.vy *= 0.98;
+      } else {
+        q.x += Math.sin(q.ph + t * 2) * 0.3 * dt;
+      }
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.vy += q.g * dt;
+      q.life -= q.decay * dt;
+      if (q.life <= 0 || q.y < -40) { particles.splice(i, 1); continue; }
+
+      if (q.kind === 's') {
+        ctx.globalAlpha = Math.max(0, q.life);
+        ctx.fillStyle = q.c;
+        ctx.shadowColor = q.c;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, q.r, 0, TAU);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.globalAlpha = Math.max(0, q.life);
+        ctx.fillStyle = q.c;
+        heartPath(q.x, q.y, q.s / 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    fx.width = W * DPR;
+    fx.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initSnow();
+  }
+
+  /* ============ SECUENCIA ============ */
+  async function startStory() {
+    if (started) return;
+    started = true;
+    finished = false;
+    startTime = performance.now();
+    nextLaunch = 1.8;
+    finaleDone = false;
+    tap.classList.add('gone');
+    skip.hidden = false;
+    requestAnimationFrame(() => skip.classList.add('show'));
+
+    const id = ++runId;
+    await wait(STORY_DELAY_MS);
+    for (const text of LINES) {
+      if (id !== runId) return;
+      line.textContent = text;
+      line.classList.add('show');
+      await wait(SHOW_MS);
+      if (id !== runId) return;
+      line.classList.remove('show');
+      await wait(FADE_MS);
+    }
+    if (id === runId) endIntro();
+  }
+
+  function endIntro() {
+    if (finished) return;
+    finished = true;
+    intro.classList.add('hidden');
+    skip.classList.remove('show');
+    setTimeout(() => { skip.hidden = true; }, 700);
+    home.hidden = false;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => home.classList.add('show'));
+  }
+
+  intro.addEventListener('click', startStory);
+
+  skip.addEventListener('click', e => {
+    e.stopPropagation();
+    runId++;
+    line.classList.remove('show');
+    endIntro();
+  });
+
+  $('replay').addEventListener('click', () => {
+    home.classList.remove('show');
+    setTimeout(() => { home.hidden = true; }, 2000);
+    window.scrollTo(0, 0);
+    started = false;
+    finished = false;
+    line.classList.remove('show');
+    intro.classList.remove('hidden');
+    startStory();
+  });
+
+  $('love').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 50);
+  });
+
+  /* ============ REVEAL AL HACER SCROLL ============ */
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    }
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ============ SORPRESA DEL 25 ============ */
+  // Para previsualizarla antes de Navidad, abre la página con "?sorpresa" al final de la dirección
+  const FORCE_SURPRISE = new URLSearchParams(location.search).has('sorpresa');
+  let surpriseOn = false, countdownReady = false;
+  function checkSurprise(now) {
+    const onDay = FORCE_SURPRISE || now >= new Date(now.getFullYear(), 11, 25);
+    if (!onDay || surpriseOn) return;
+    surpriseOn = true;
+    const sec = $('surprise');
+    sec.hidden = false;
+    requestAnimationFrame(() => sec.classList.add('show'));
+    $('lockNote').hidden = true;
+    if (countdownReady) {  // se acaba de abrir con la página abierta: fuegos
+      for (let i = 0; i < 6; i++) setTimeout(launchRocket, i * 350);
+    }
+  }
+
+  /* ============ CUENTA ATRÁS A NAVIDAD ============ */
+  const cdEl = $('countdown');
+  function updateCountdown() {
+    const now = new Date();
+    checkSurprise(now);
+    const year = now.getFullYear();
+    const xmas = new Date(year, 11, 25);
+    const xmasEnd = new Date(year, 11, 26);
+    if (now >= xmas && now < xmasEnd) {
+      cdEl.innerHTML = '<p class="cd-msg">¡Hoy es Navidad, mi amor! 🎄</p>';
+      return;
+    }
+    if (now >= xmasEnd) xmas.setFullYear(year + 1);
+    let diff = Math.floor((xmas - now) / 1000);
+    const d = Math.floor(diff / 86400); diff %= 86400;
+    const h = Math.floor(diff / 3600);  diff %= 3600;
+    const m = Math.floor(diff / 60);
+    const s = diff % 60;
+    cdEl.innerHTML =
+      `<div class="cd"><b>${d}</b><span>días</span></div>` +
+      `<div class="cd"><b>${h}</b><span>horas</span></div>` +
+      `<div class="cd"><b>${m}</b><span>min</span></div>` +
+      `<div class="cd"><b>${s}</b><span>seg</span></div>`;
+  }
+  updateCountdown();
+  countdownReady = true;
+  setInterval(updateCountdown, 1000);
+
+  /* ============ ARRANQUE ============ */
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
