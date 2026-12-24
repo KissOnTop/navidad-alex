@@ -130,7 +130,8 @@
     font-family:Georgia,serif;font-size:1.1rem;line-height:1.8;
   }
   .letter p+p{margin-top:1rem}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .photo.center-photo{grid-column:2;border:2px solid var(--gold);box-shadow:0 0 28px rgba(247,213,139,.55)}
   .photo{
     position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;
     border:1px solid rgba(255,214,140,.3);box-shadow:0 10px 30px rgba(0,0,0,.3);
@@ -198,12 +199,15 @@
 
     <h2 class="stitle">Nuestros recuerdos</h2>
     <div class="gallery">
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto1.jpg</small></div><img src="fotos/foto1.jpg" alt="Recuerdo 1" onerror="this.remove()"><figcaption>Nuestro primer recuerdo</figcaption></figure>
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto2.jpg</small></div><img src="fotos/foto2.jpg" alt="Recuerdo 2" onerror="this.remove()"><figcaption>Esa risa que me enamora</figcaption></figure>
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto3.jpg</small></div><img src="fotos/foto3.jpg" alt="Recuerdo 3" onerror="this.remove()"><figcaption>Un día perfecto</figcaption></figure>
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto4.jpg</small></div><img src="fotos/foto4.jpg" alt="Recuerdo 4" onerror="this.remove()"><figcaption>Tú y yo</figcaption></figure>
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto5.jpg</small></div><img src="fotos/foto5.jpg" alt="Recuerdo 5" onerror="this.remove()"><figcaption>Lo que más quiero</figcaption></figure>
-      <figure class="photo reveal"><div class="ph">📷 Pon aquí tu foto<br><small>fotos/foto6.jpg</small></div><img src="fotos/foto6.jpg" alt="Recuerdo 6" onerror="this.remove()"><figcaption>Mi lugar favorito</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto1.jpg" alt="Recuerdo 1" onerror="this.remove()"><figcaption>Siempre tan guapa</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto2.jpg" alt="Recuerdo 2" onerror="this.remove()"><figcaption>Mis momentos favoritos</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto3.jpg" alt="Recuerdo 3" onerror="this.remove()"><figcaption>Contigo todo es más bonito</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto4.jpg" alt="Recuerdo 4" onerror="this.remove()"><figcaption>Dormida y preciosa</figcaption></figure>
+      <figure class="photo center-photo reveal"><img src="fotos/foto5.jpg" alt="Recuerdo 5" onerror="this.remove()"><figcaption>❤️ Nosotros ❤️</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto6.jpg" alt="Recuerdo 6" onerror="this.remove()"><figcaption>Siempre juntos</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto7.jpg" alt="Recuerdo 7" onerror="this.remove()"><figcaption>Mi lugar favorito</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto8.jpg" alt="Recuerdo 8" onerror="this.remove()"><figcaption>Esa risa que me enamora</figcaption></figure>
+      <figure class="photo reveal"><img src="fotos/foto9.jpg" alt="Recuerdo 9" onerror="this.remove()"><figcaption>Te quiero un montón</figcaption></figure>
     </div>
 
     <h2 class="stitle">Y todavía más…</h2>
